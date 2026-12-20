@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff3e0">
+  <meta name="description" content="合成奶家人，发射绿尸寒，守住奶家防线的无尽小游戏。">
+  <title>合成大奶蛙 3 · 绿尸寒行动</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav aria-label="游戏菜单">
+        <a class="minor-action classic" href="../v1/index.html">返回原版 ↗</a>
+        <button class="minor-action" id="rulesBtn" type="button">玩法</button>
+        <button class="minor-action sound" id="soundBtn" type="button" aria-pressed="true"><span class="ico">🔊</span> <span class="lbl">音效开</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app">
+    <header class="masthead">
+      <h1>合成大奶蛙 <span class="sequel">3</span></h1>
+      <p class="operation"><span aria-hidden="true">▰</span> 绿尸寒行动</p>
+    </header>
+
+    <div class="game-layout">
+      <section class="board" aria-label="合成棋盘">
+        <div class="stage" id="stage" tabindex="0">
+          <canvas id="game" aria-label="合成棋盘。方向键瞄准，空格投放"></canvas>
+          <span class="danger-label">警戒线</span>
+          <canvas id="next" width="160" height="160" hidden></canvas>
+          <div class="drop-powers" id="dropPowers">
+            <span class="power-count random-count" id="randomCount" title="随机投放" aria-label="随机投放" hidden></span>
+            <span class="power-count heavy-count" id="heavyCount" title="超级加重" aria-label="超级加重" hidden></span>
+          </div>
+          <div class="board-hint" id="boardHint" aria-hidden="true">
+            <span>↓</span><strong>点击棋盘投放</strong><small>触屏拖动瞄准，松手投放</small>
+          </div>
+          <div class="overlay" id="overlay">
+            <div class="end-card">
+              <div class="end-brand">合成大奶蛙 <span class="sequel">3</span></div>
+              <h2 id="overTitle">棋盘失守</h2>
+              <p id="overReason"></p>
+              <p>本局得分 <strong id="finalScore">0</strong> · 最高得分 <strong id="finalBest">0</strong></p>
+              <section class="highlight" id="highlight" aria-labelledby="highlightTitle" hidden>
+                <div class="highlight-head"><h3 id="highlightTitle">整局回放</h3><span id="highlightSummary"></span></div>
+                <canvas id="highlightCanvas" width="720" height="460" aria-label="本局完整回放"></canvas>
+                <input class="replay-seek" id="highlightSeek" type="range" min="0" max="0" step="0.01" value="0" aria-label="回放进度">
+                <div class="highlight-controls">
+                  <button class="secondary" id="highlightPlay" type="button">播放回放</button>
+                  <button class="secondary" id="highlightSound" type="button" aria-label="回放音效" aria-pressed="false">音效关</button>
+                  <span id="highlightTime"></span>
+                </div>
+              </section>
+              <div class="end-actions">
+              <button class="primary restart-button" id="restartBtn" type="button" aria-describedby="restartHint">
+                再来一局
+                <svg class="restart-progress" id="restartProgress" aria-hidden="true">
+                  <path id="restartProgressPath" pathLength="100"></path>
+                </svg>
+              </button>
+              <button class="sponsor-button" id="sponsorBtn" type="button" aria-haspopup="dialog" aria-controls="sponsorDialog">🌶️ 可以赏作者一包辣条嘛</button>
+              </div>
+              <p class="restart-hint" id="restartHint">按住空格 1.5 秒重新开始</p>
+            </div>
+          </div>
+        </div>
+        <p class="controls"><span><kbd>←</kbd> <kbd>→</kbd> 瞄准</span><span><kbd>空格</kbd> 投放</span><span><kbd>R</kbd> 重开</span></p>
+        <p class="touch-controls">击败不同兵种，获得对应分数</p>
+        <p class="sr-only" id="powerAnnouncement" role="status"></p>
+      </section>
+
+      <aside class="front" id="front" aria-label="战斗前线">
+        <p class="sr-only" id="frontWarning" role="status"></p>
+        <section class="card encounter" id="encounter" aria-labelledby="frontTitle">
+          <div class="front-head">
+            <h2 class="section-label" id="frontTitle"><span aria-hidden="true">◎</span> 奶家防线</h2>
+            <span class="wave-chip" id="waveLabel" aria-live="polite">第 1 波</span>
+            <div class="score-card">
+              <div><span>得分</span><strong id="score">0</strong></div>
+              <div><span>最高</span><strong id="best">0</strong></div>
+            </div>
+          </div>
+          <div class="arena" id="arena" aria-hidden="true">
+            <div class="march-track"></div>
+            <div class="defense-line"><span>防线</span></div>
+            <div class="lane-hero" id="laneHero" data-pose="idle">
+              <img src="assets/nai-long.webp" data-frame="idle" alt="">
+              <img src="assets/nai-long-windup.webp" data-frame="windup" alt="">
+              <img src="assets/nai-long-release.webp" data-frame="release" alt="">
+              <span class="hero-name">奶龙</span>
+              <div class="hero-powers" id="heroPowers">
+                <span class="power-count double-count" id="doubleCount" hidden></span>
+                <span class="power-count slow-count" id="slowCount" hidden></span>
+              </div>
+            </div>
+            <div class="enemy-line" id="enemyLine"></div>
+            <div class="letter-line" id="letterLine"></div>
+            <div class="cart-line" id="cartLine"></div>
+          </div>
+        </section>
+        <section class="card dispatch">
+          <div class="envelope" aria-hidden="true">✉</div>
+          <div><h2>绿尸寒</h2><p>合成奶家人会发射绿尸寒攻击奶蛙</p></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <canvas class="power-flight-layer" id="powerFlightLayer" aria-hidden="true" hidden></canvas>
+
+  <dialog class="intro-dialog" id="introDialog" aria-labelledby="introTitle">
+    <form method="dialog">
+      <div class="intro-heading">
+        <div><p class="eyebrow">背景故事</p><h2 id="introTitle">保卫奶家人行动</h2></div>
+        <img src="assets/nai-long.webp" alt="">
+      </div>
+      <p>奶蛙商业有限公司抢注商标、冒用奶家人形象，还派出披着奶蛙外表的坏人。现在轮到你扮演奶龙，站出来守护奶家。</p>
+      <p>不断合成奶家人，源源不断的奶家人铸成绿尸寒子弹，阻止他们入侵。消除带标记的奶家人，获得强力 buff，抵挡他们入侵。</p>
+      <button class="primary" autofocus>开始防守</button>
+    </form>
+  </dialog>
+
+  <dialog id="rulesDialog" aria-labelledby="rulesTitle">
+    <form method="dialog">
+      <p class="eyebrow">绿尸寒行动</p>
+      <h2 id="rulesTitle">无尽模式玩法</h2>
+      <ul>
+        <li>点击投放奶家人，触屏拖动瞄准后松手投放。相同等级的奶家人碰到一起会合成升级，并让奶龙发射绿尸寒攻击奶蛙。</li>
+        <li>奶家人堆过警戒线并停留太久，或奶蛙突破左侧的奶家防线，游戏结束。</li>
+        <li>在标记消失前合成带图标的奶家人，即可拾取道具，触发强力效果。</li>
+      </ul>
+      <canvas id="chain" width="680" height="130" role="img" aria-label="奶家人合成顺序"></canvas>
+      <button class="primary">返回棋盘</button>
+      <button class="secondary" id="resetBtn" type="button">重开本局</button>
+    </form>
+  </dialog>
+  <dialog class="sponsor-dialog" id="sponsorDialog" aria-labelledby="sponsorTitle">
+    <div class="sponsor-heading">
+      <h2 id="sponsorTitle">🌶️ 请作者吃包辣条</h2>
+      <button class="sponsor-close" id="sponsorClose" type="button" aria-label="关闭打赏弹窗">✕</button>
+    </div>
+    <p>这游戏完全免费，也没有任何广告。<br>要是它逗你笑了一下，赏作者一包辣条呗 🌶️</p>
+    <img class="sponsor-qr" src="../v1/assets/sponsor-qr.jpg" width="480" height="480" alt="作者的微信收款码" loading="lazy" decoding="async">
+    <p class="sponsor-hint">微信扫一扫 · 一包辣条 · 全凭心意</p>
+    <form method="dialog"><button class="secondary" autofocus>关闭</button></form>
+  </dialog>
+  <script src="sponsor.js"></script>
+  <script src="assets/parts.js"></script>
+  <script src="../v1/assets/fruits/blur.js"></script>
+  <script src="runtime.js"></script>
+  <script src="endless.js"></script>
+  <script src="session.js"></script>
+  <script src="../v1/game.js"></script>
+</body>
+</html>
