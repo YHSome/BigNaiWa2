@@ -441,6 +441,30 @@ dialog li { margin-bottom: 7px; }
 .primary:hover { box-shadow: var(--shadow); }
 .secondary { background: var(--cream); color: var(--text); }
 .secondary:hover { background: #ffeddc; }
+.submit-box { padding: 10px 12px; margin-top: 12px; border: 1px solid var(--border); background: var(--cream); border-radius: 10px; }
+.end-card .submit-box p { margin: 2px 0; font-size: 12px; overflow-wrap: anywhere; }
+.end-card .submit-box .is-good { color: #387247; }
+.end-card .submit-box .is-bad { color: #b43d3d; }
+.submit-box .minor-action { padding: 3px 6px; color: var(--accent); text-decoration: underline; }
+.leaderboard-dialog { width: min(460px, calc(100% - 28px)); }
+.board-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.board-heading h2 { font-size: 22px; }
+.nick-row { display: flex; align-items: center; gap: 10px; margin: 12px 0; font-size: 13px; }
+#nickInput { width: 0; flex: 1; min-width: 0; border: 1px solid var(--border); border-radius: 9px; padding: 9px 10px; background: white; color: var(--text); font: inherit; font-size: 16px; }
+#nickInput:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
+.board-list { min-height: 110px; max-height: min(48dvh, 420px); overflow-y: auto; }
+.board-row { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; padding: 10px; border-radius: 10px; background: #fff4e4; }
+.board-rank { flex: 0 0 30px; text-align: center; font-weight: 750; }
+.board-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.board-score { font-weight: 800; font-variant-numeric: tabular-nums; color: var(--accent); }
+.board-row.r1 { background: #ffe9ae; }
+.board-row.r2 { background: #eeeef1; }
+.board-row.r3 { background: #f7ddc6; }
+.board-row.is-mine { outline: 2px solid var(--brand); outline-offset: -2px; }
+.board-footer { display: flex; align-items: center; gap: 10px; }
+.board-footer p { flex: 1; font-size: 11px; }
+.board-footer button { flex: none; }
+.board-empty { padding: 20px 0; text-align: center; font-size: 13px; }
 .end-actions { display: flex; gap: 9px; align-items: stretch; margin-top: 12px; }
 .end-actions .restart-button { flex: 1; margin: 0; padding-inline: 10px; white-space: nowrap; }
 .sponsor-button {

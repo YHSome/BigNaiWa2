@@ -88,6 +88,7 @@ with sync_playwright() as p:
         page = browser.new_page(viewport={"width": width, "height": height})
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
+        page.route('https://tinywebdb.appinventor.space/**', lambda route: route.fulfill(content_type='application/json', body='{}'))
         page.add_init_script("window.requestAnimationFrame=()=>0;localStorage.setItem('danaiwa.mute.v1','1');")
         page.goto((ROOT / "v2/index.html").as_uri())
         page.get_by_role("button", name="开始防守").click()

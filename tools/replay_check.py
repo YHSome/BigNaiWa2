@@ -161,6 +161,7 @@ def main():
                 )
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
+                page.route('https://tinywebdb.appinventor.space/**', lambda route: route.fulfill(content_type='application/json', body='{}'))
                 page.add_init_script(
                     "window.requestAnimationFrame=()=>0;"
                     "localStorage.setItem('danaiwa.mute.v1','1');"

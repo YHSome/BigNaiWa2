@@ -118,7 +118,7 @@ function createNaiwaEndless(environment) {
   let shotFlashUntil;
   let cartWidthRatio = 0.1;
 
-  const isPaused = () => document.hidden || introDialog.open || rulesDialog.open;
+  const isPaused = () => document.hidden || Boolean(document.querySelector('dialog[open]'));
 
   function setSprite(foe, sprite) {
     foe.sprite = sprite;

@@ -19,13 +19,14 @@
     }
     return s;
   }
-  var API = _x('3248e5572906be082e55ff5e2d59f3433812f0572a55ff513f52e548' +
+  var config = window.DanaiwaBoardConfig || {};
+  var API = config.api || _x('3248e5572906be082e55ff5e2d59f3433812f0572a55ff513f52e548' +
                '2812e2573b5ff4083b4cf8');
-  var USER = _x('3e5dff46334bf0');
-  var SECRET = _x('6c5aa4156f0da944');
-  var PREFIX = _x('3e52e678');
+  var USER = config.user || _x('3e5dff46334bf0');
+  var SECRET = config.secret || _x('6c5aa4156f0da944');
+  var PREFIX = config.prefix || _x('3e52e678');
 
-  const NAME_KEY = 'danaiwa.name';
+  const NAME_KEY = config.nameKey || 'danaiwa.name';
   const DEFAULT_NAME = '默认用户';   // 没填昵称就用这个
   const MUTE_MIN_GAP = 3000;        // 两次提交至少间隔 3 秒
   const MAX_SCORE = 99999999;       // 明显离谱的成绩直接不收
@@ -62,7 +63,9 @@
       const s = (text || '').trim();
       if (!s) return {};
       try {
-        return JSON.parse(s);
+        const result = JSON.parse(s);
+        if (result && (result.error || result.status === 'error')) throw new Error('服务器暂时无法处理请求');
+        return result;
       } catch (e) {
         throw new Error('服务器返回看不懂：' + s.slice(0, 60));
       }
@@ -127,7 +130,7 @@
         let rec;
         try { rec = JSON.parse(raw); } catch (e) { continue; }
         const s = Number(rec && rec.s);
-        if (!isFinite(s) || s < 0 || s > MAX_SCORE) continue;
+        if (!rec || typeof rec !== 'object' || Array.isArray(rec) || !Number.isSafeInteger(s) || s < 0 || s > MAX_SCORE) continue;
         all.push({
           tag: tag,
           name: String((rec && rec.n) || '匿名玩家').slice(0, 16),
@@ -394,6 +397,7 @@
   function openBoard() {
     if (!BOARD_UI_ENABLED) return;      // 榜单暂时关闭，弹窗一律不打开
     if (!modal) return;
+    if (config.nativeDialog && !modal.open) modal.showModal();
     modal.classList.add('show');
     modal.setAttribute('aria-hidden', 'false');
     refreshBoard(null).catch(() => { /* 已经提示过了 */ });
@@ -401,6 +405,7 @@
 
   function closeBoard() {
     if (!modal) return;
+    if (config.nativeDialog && modal.open) modal.close();
     modal.classList.remove('show');
     modal.setAttribute('aria-hidden', 'true');
   }
@@ -499,8 +504,20 @@
 
     if (modal) {
       modal.addEventListener('click', (e) => {
-        if (e.target === modal) closeBoard();
+        if (e.target !== modal) return;
+        if (config.nativeDialog) {
+          const rect = modal.getBoundingClientRect();
+          if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) return;
+        }
+        closeBoard();
       });
+      if (config.nativeDialog) {
+        modal.addEventListener('keydown', (e) => e.stopPropagation());
+        modal.addEventListener('close', () => {
+          modal.classList.remove('show');
+          modal.setAttribute('aria-hidden', 'true');
+        });
+      }
     }
 
     if (submitBtn) submitBtn.addEventListener('click', retry);

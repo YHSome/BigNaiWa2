@@ -13,6 +13,7 @@
     <div class="topbar-inner">
       <nav aria-label="游戏菜单">
         <a class="minor-action classic" href="../v1/index.html">返回原版 ↗</a>
+        <button class="minor-action" id="boardBtn" type="button" aria-haspopup="dialog" aria-controls="boardModal">🏆 排行榜</button>
         <button class="minor-action" id="rulesBtn" type="button">玩法</button>
         <button class="minor-action sound" id="soundBtn" type="button" aria-pressed="true"><span class="ico">🔊</span> <span class="lbl">音效开</span></button>
       </nav>
@@ -64,6 +65,12 @@
               <button class="sponsor-button" id="sponsorBtn" type="button" aria-haspopup="dialog" aria-controls="sponsorDialog">🌶️ 可以赏作者一包辣条嘛</button>
               </div>
               <p class="restart-hint" id="restartHint">按住空格 1.5 秒重新开始</p>
+              <div class="submit-box" id="submitBox" style="display:none">
+                <p class="submit-msg" id="submitMsg" role="status"></p>
+                <p class="my-name">昵称：<strong id="myNameLabel">默认用户</strong> <button class="minor-action" id="editNameBtn" type="button">改昵称</button></p>
+                <button class="secondary" id="submitBtn" type="button" hidden>重试提交</button>
+              </div>
+              <button class="secondary" id="boardBtn2" type="button" aria-haspopup="dialog" aria-controls="boardModal">🏆 最近高手榜</button>
             </div>
           </div>
         </div>
@@ -136,6 +143,12 @@
       <button class="secondary" id="resetBtn" type="button">重开本局</button>
     </form>
   </dialog>
+  <dialog class="leaderboard-dialog" id="boardModal" aria-labelledby="boardTitle">
+    <header class="board-heading"><h2 id="boardTitle">🏆 最近高手榜</h2><button class="minor-action" id="boardClose" type="button" aria-label="关闭排行榜">✕</button></header>
+    <div class="nick-row"><label for="nickInput">我的昵称</label><input id="nickInput" type="text" maxlength="12" placeholder="默认用户" autocomplete="nickname" enterkeyhint="done"></div>
+    <div class="board-list" id="boardList" aria-live="polite"></div>
+    <footer class="board-footer"><p>最近 20 次提交按总分排名，旧成绩会被新提交挤出窗口。</p><button class="secondary" id="boardRefresh" type="button">刷新</button></footer>
+  </dialog>
   <dialog class="sponsor-dialog" id="sponsorDialog" aria-labelledby="sponsorTitle">
     <div class="sponsor-heading">
       <h2 id="sponsorTitle">🌶️ 请作者吃包辣条</h2>
@@ -147,6 +160,8 @@
     <form method="dialog"><button class="secondary" autofocus>关闭</button></form>
   </dialog>
   <script src="sponsor.js"></script>
+  <script src="leaderboard-config.js"></script>
+  <script src="../v1/leaderboard.js"></script>
   <script src="assets/parts.js"></script>
   <script src="../v1/assets/fruits/blur.js"></script>
   <script src="runtime.js"></script>
